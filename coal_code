@@ -1,0 +1,43 @@
+; ---------------------------------------------------------
+; Program Question:
+; Write an Assembly Language program that adds three numbers
+; stored in memory, then multiplies the result with another
+; number and stores the final answer in memory.
+; Demonstrate the use of different CPU registers.
+; ---------------------------------------------------------
+
+.model small            ; define small memory model
+.stack 100h             ; allocate stack space
+
+.data
+num1 db 4               ; first input number
+num2 db 3               ; second input number
+num3 db 2               ; third input number
+multiplier db 5         ; number used for multiplication
+result db ?             ; variable to store final result
+
+.code
+main proc
+
+mov ax, @data           ; AX loads address of data segment
+mov ds, ax              ; DS now points to data section
+
+mov al, num1            ; load num1 into AL register
+mov bl, num2            ; load num2 into BL register
+
+add al, bl              ; AL = num1 + num2
+
+mov cl, num3            ; load num3 into CL register
+add al, cl              ; AL = AL + num3
+
+mov dl, multiplier      ; load multiplier into DL register
+
+mul dl                  ; multiply AL by DL, result stored in AX
+
+mov result, al          ; store final result in memory variable
+
+mov ah, 4ch             ; function to terminate program
+int 21h                 ; interrupt to end execution
+
+main endp
+end main
